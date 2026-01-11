@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心灵驿站 - 漂流瓶平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --grey: #7f8c8d;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: var(--grey);
+            font-size: 1.2rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 15px 25px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--primary);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover, 
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .view {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .view.active { 
+            display: block; 
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 16px;
+            resize: vertical;
+            margin: 15px 0;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover { 
+            background: #2980b9; 
+        }
+
+        .btn-secondary { 
+            background: var(--secondary); 
+        }
+
+        .btn-secondary:hover { 
+            background: #27ae60; 
+        }
+
+        .btn-danger { 
+            background: var(--danger); 
+        }
+
+        .btn-danger:hover { 
+            background: #c0392b; 
+        }
+
+        .btn-warning { 
+            background: var(--warning); 
+        }
+
+        .btn-warning:hover { 
+            background: #e67e22; 
+        }
+
+        .btn-info {
+            background: #17a2b8;
+        }
+
+        .btn-info:hover {
+            background: #138496;
+        }
+
+        .bottle-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .reply-card {
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3e0 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 5px solid var(--warning);
+        }
+
+        .featured-card {
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 5px solid var(--secondary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .bottle-content {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .bottle-meta {
+            font-size: 14px;
+            color: var(--grey);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-controls {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active { 
+            display: flex; 
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .modal h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .admin-action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .admin-action-buttons button {
+            flex: 1;
+        }
+
+        .reply-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #eee;
+        }
+
+        .hidden { 
+            display: none; 
+        }
+
+        .featured-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .audit-history {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 12px;
+            border-left: 3px solid #6c757d;
+        }
+
+        .audit-history-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+        }
+
+        /* 移动端优化 */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                font-size: 16px;
+            }
+            
+            .container { 
+                padding: 10px; 
+                max-width: 100%;
+            }
+            
+            header { 
+                padding: 15px; 
+                margin-bottom: 20px;
+                border-radius: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+                margin-bottom: 8px;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                gap: 8px;
+                margin: 15px 0;
+            }
+            
+            .nav-btn { 
+                width: 100%;
+                padding: 12px 15px;
+                font-size: 16px;
+                border-radius: 25px;
+                justify-content: center;
+            }
+            
+            .view {
+                padding: 20px 15px;
+                border-radius: 10px;
+                margin-bottom: 20px;
+            }
+            
+            textarea {
+                height: 120px;
+                font-size: 16px;
+                padding: 12px;
+                border-radius: 10px;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 16px;
+                margin: 5px 3px;
+                min-height: 44px;
+            }
+            
+            .bottle-card {
+                padding: 20px 15px;
+                margin: 15px 0;
+            }
+            
+            .bottle-content {
+                font-size: 16px;
+                line-height: 1.5;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .admin-action-buttons {
+                flex-direction: column;
+            }
+            
+            .admin-action-buttons button {
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            .stat-card {
+                padding: 15px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .form-group input {
+                padding: 12px;
+                font-size: 16px;
+                height: 44px;
+            }
+            
+            /* 防止手机缩放 */
+            input, textarea, select {
+                font-size: 16px !important;
+            }
+        }
+
+        /* 更小的手机（iPhone SE等） */
+        @media (max-width: 375px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .nav-btn {
+                padding: 10px 12px;
+                font-size: 15px;
+            }
+            
+            .btn {
+                padding: 10px 15px;
+                font-size: 15px;
+            }
+            
+            textarea {
+                height: 100px;
+            }
+        }
+
+        /* 平板设备 */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .nav-btn {
+                padding: 12px 18px;
+                font-size: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 手机检测和提示 -->
+    <div id="mobile-notice" style="display: none; position: fixed; top: 0; left: 0; width: 100%; background: #4CAF50; color: white; text-align: center; padding: 10px; z-index: 9999;">
+        📱 已为您优化移动端体验
+        <span style="float: right; cursor: pointer;" onclick="document.getElementById('mobile-notice').style.display='none'">×</span>
+    </div>
+
+    <!-- 登录模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2>🔐 管理员登录</h2>
+            <div class="form-group">
+                <label for="adminUsername">用户名</label>
+                <input type="text" id="adminUsername" placeholder="请输入用户名">
+            </div>
+            <div class="form-group">
+                <label for="adminPassword">密码</label>
+                <input type="password" id="adminPassword" placeholder="请输入密码">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn" onclick="attemptLogin()">登录</button>
+                <button class="btn btn-secondary" onclick="showRegisterModal()">注册</button>
+                <button class="btn btn-danger" onclick="hideLoginModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <h2>📝 管理员注册</h2>
+            <div class="form-group">
+                <label for="registerUsername">用户名</label>
+                <input type="text" id="registerUsername" placeholder="请输入用户名">
+            </div>
+            <div class="form-group">
+                <label for="registerPassword">密码</label>
+                <input type="password" id="registerPassword" placeholder="请输入密码">
+            </div>
+            <div class="form-group">
+                <label for="registerConfirmPassword">确认密码</label>
+                <input type="password" id="registerConfirmPassword" placeholder="请再次输入密码">
+            </div>
+            <div class="form-group">
+                <label for="registerCode">注册验证码</label>
+                <input type="text" id="registerCode" placeholder="请输入注册验证码">
+                <small style="color: var(--grey);">请联系系统管理员获取注册码</small>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn" onclick="attemptRegister()">注册</button>
+                <button class="btn btn-secondary" onclick="showLoginModal()">返回登录</button>
+                <button class="btn btn-danger" onclick="hideRegisterModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 回信模态框 -->
+    <div id="replyModal" class="modal">
+        <div class="modal-content">
+            <h2>💌 给漂流瓶回信</h2>
+            <div id="reply-bottle-content" class="bottle-content" style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <!-- 这里会显示原瓶子内容 -->
+            </div>
+            <div class="form-group">
+                <label for="replyContent">你的回信</label>
+                <textarea id="replyContent" placeholder="写下你想对TA说的话..." rows="5"></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="sendReply()">发送回信</button>
+                <button class="btn btn-danger" onclick="hideReplyModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 撤销审核确认模态框 -->
+    <div id="revertModal" class="modal">
+        <div class="modal-content">
+            <h2>⚠️ 撤销审核确认</h2>
+            <div id="revert-bottle-content" class="bottle-content" style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <!-- 这里会显示瓶子内容 -->
+            </div>
+            <div class="form-group">
+                <label for="revertReason">撤销原因（可选）</label>
+                <textarea id="revertReason" placeholder="请说明撤销审核的原因..." rows="3"></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-warning" onclick="confirmRevert()">确认撤销</button>
+                <button class="btn btn-secondary" onclick="hideRevertModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>🌊 心灵驿站</h1>
+            <p class="subtitle">雷锋月特别活动 - 传递温暖，收获感动</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-btn active" onclick="navigateTo('view-home')">
+                <i class="fas fa-home"></i> 首页
+            </button>
+            <button class="nav-btn" onclick="navigateTo('view-write')">
+                <i class="fas fa-pen"></i> 写漂流瓶
+            </button>
+            <button class="nav-btn" onclick="navigateTo('view-read')">
+                <i class="fas fa-fish"></i> 捞漂流瓶
+            </button>
+            <button class="nav-btn" onclick="navigateTo('view-admin')">
+                <i class="fas fa-cog"></i> 管理后台
+            </button>
+            <button class="nav-btn" onclick="navigateTo('view-featured')">
+                <i class="fas fa-star"></i> 回信精选
+            </button>
+            <button class="nav-btn" onclick="navigateTo('view-inbox')">
+                <i class="fas fa-inbox"></i> 我的信箱
+            </button>
+        </div>
+
+        <!-- 首页 -->
+        <div id="view-home" class="view active">
+            <h2>欢迎来到心灵驿站</h2>
+            <p>这里是分享温暖、传递正能量的地方。你可以：</p>
+            <ul style="margin: 20px; line-height: 2;">
+                <li>📝 写下你的烦恼或快乐，扔进海里</li>
+                <li>🎣 捞取一个陌生人的瓶子，送上温暖</li>
+                <li>💌 给捞到的瓶子写回信，建立连接</li>
+                <li>⭐ 查看精选回信，感受温暖瞬间</li>
+                <li>📬 在你的信箱查看收到的回信</li>
+                <li>👥 作为管理员，审核内容确保社区温暖</li>
+            </ul>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-bottle-water fa-2x" style="color: var(--primary);"></i>
+                    <div class="stat-number" id="total-bottles">0</div>
+                    <div>总瓶子数</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle fa-2x" style="color: var(--secondary);"></i>
+                    <div class="stat-number" id="approved-bottles">0</div>
+                    <div>已审核通过</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock fa-2x" style="color: var(--grey);"></i>
+                    <div class="stat-number" id="pending-bottles">0</div>
+                    <div>待审核</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-envelope fa-2x" style="color: var(--warning);"></i>
+                    <div class="stat-number" id="total-replies">0</div>
+                    <div>总回信数</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 写瓶子 -->
+        <div id="view-write" class="view">
+            <h2>✍️ 写下你的漂流瓶</h2>
+            <textarea id="bottleContent" placeholder="分享你的心情、烦恼，或者一句鼓励的话..."></textarea>
+            <div>
+                <button class="btn" onclick="throwBottle()">
+                    <i class="fas fa-paper-plane"></i> 扔进海里
+                </button>
+                <button class="btn" onclick="navigateTo('view-home')">
+                    <i class="fas fa-arrow-left"></i> 返回首页
+                </button>
+            </div>
+        </div>
+
+        <!-- 捞瓶子 -->
+        <div id="view-read" class="view">
+            <h2>🎣 捞一个漂流瓶</h2>
+            <div id="bottle-display"></div>
+            <div id="reply-buttons" style="display: none;">
+                <button class="btn btn-warning" onclick="showReplyModal()">
+                    <i class="fas fa-reply"></i> 给TA回信
+                </button>
+            </div>
+            <div>
+                <button class="btn" onclick="grabBottle()">
+                    <i class="fas fa-sync"></i> 再捞一个
+                </button>
+                <button class="btn" onclick="navigateTo('view-home')">
+                    <i class="fas fa-arrow-left"></i> 返回首页
+                </button>
+            </div>
+        </div>
+
+        <!-- 管理后台 -->
+        <div id="view-admin" class="view">
+            <h2>⚙️ 管理后台</h2>
+            <div id="admin-login-prompt" style="text-align: center; padding: 40px;">
+                <h3>🔐 需要管理员权限</h3>
+                <p>请先登录管理员账号以访问管理功能</p>
+                <button class="btn" onclick="showLoginModal()">立即登录</button>
+            </div>
+            
+            <div id="admin-content" style="display: none;">
+                <div class="admin-controls">
+                    <p><strong>欢迎回来，<span id="admin-welcome-name">管理员</span>！</strong> 这里是数据管理中心，请谨慎操作</p>
+                    <div style="margin: 15px 0;">
+                        <button class="btn btn-secondary" onclick="exportData()">
+                            <i class="fas fa-download"></i> 导出所有数据
+                        </button>
+                        <button class="btn" onclick="importData()">
+                            <i class="fas fa-upload"></i> 导入数据
+                        </button>
+                        <input type="file" id="import-file" accept=".json" style="display: none;">
+                        <button class="btn btn-danger" onclick="logout()" style="margin-left: 10px;">
+                            <i class="fas fa-sign-out-alt"></i> 退出登录
+                        </button>
+                    </div>
+                </div>
+                
+                <h3>待审核瓶子</h3>
+                <div id="pending-list"></div>
+                
+                <h3>已审核通过（可撤销）</h3>
+                <div id="approved-list"></div>
+               
+                <!-- 回信管理 -->
+                <h3>回信管理</h3>
+                <div class="admin-controls">
+                    <p>管理用户回信，可以将优质回信设为精选</p>
+                </div>
+                <div id="reply-management-list"></div>
+            </div>
+        </div>
+
+        <!-- 回信精选 -->
+        <div id="view-featured" class="view">
+            <h2>⭐ 回信精选</h2>
+            <p>这里展示了管理员精选的温暖回信，感受陌生人之间的温暖互动</p>
+            <div id="featured-replies"></div>
+        </div>
+
+        <!-- 我的信箱 -->
+        <div id="view-inbox" class="view">
+            <h2>📬 我的信箱</h2>
+            <div id="inbox-content"></div>
+        </div>
+    </div>
+
+<script>
+// 配置常量
+const ADMIN_KEY = 'mind_station_admins';
+const LOGIN_KEY = 'admin_logged_in';
+const CURRENT_ADMIN_KEY = 'current_admin';
+const BOTTLE_KEY = 'mind_station_bottles';
+const REPLY_KEY = 'mind_station_replies';
+const FEATURED_REPLY_KEY = 'mind_station_featured_replies';
+const REGISTER_CODE = '2026Lcc';
+
+let currentBottleId = null;
+let revertingBottleId = null;
+
+// 基础功能函数
+function getBottles() {
+    const data = localStorage.getItem(BOTTLE_KEY);
+    return data ? JSON.parse(data) : [];
+}
+
+function getReplies() {
+    const data = localStorage.getItem(REPLY_KEY);
+    return data ? JSON.parse(data) : [];
+}
+
+function saveBottles(bottles) {
+    localStorage.setItem(BOTTLE_KEY, JSON.stringify(bottles));
+}
+
+function saveReplies(replies) {
+    localStorage.setItem(REPLY_KEY, JSON.stringify(replies));
+}
+
+function initAdminAccounts() {
+    const admins = JSON.parse(localStorage.getItem(ADMIN_KEY) || '[]');
+    if (admins.length === 0) {
+        const defaultAdmin = {
+            username: 'admin',
+            password: 'admin123'
+        };
+        localStorage.setItem(ADMIN_KEY, JSON.stringify([defaultAdmin]));
+    }
+}
+
+function showLoginModal() {
+    document.getElementById('loginModal').classList.add('active');
+}
+
+function hideLoginModal() {
+    document.getElementById('loginModal').classList.remove('active');
+}
+
+function showRegisterModal() {
+    hideLoginModal();
+    document.getElementById('registerModal').classList.add('active');
+}
+
+function hideRegisterModal() {
+    document.getElementById('registerModal').classList.remove('active');
+}
+
+function showRevertModal(bottleId) {
+    revertingBottleId = bottleId;
+    const bottles = getBottles();
+    const bottle = bottles.find(b => b.id === bottleId);
+    
+    if (bottle) {
+        document.getElementById('revert-bottle-content').innerHTML = `
+            <strong>瓶子内容：</strong>"${bottle.content}"
+        `;
+        document.getElementById('revertReason').value = '';
+        document.getElementById('revertModal').classList.add('active');
+    }
+}
+
+function hideRevertModal() {
+    document.getElementById('revertModal').classList.remove('active');
+    revertingBottleId = null;
+}
+
+function attemptLogin() {
+    const username = document.getElementById('adminUsername').value;
+    const password = document.getElementById('adminPassword').value;
+    
+    if (!username || !password) {
+        alert('请输入用户名和密码');
+        return;
+    }
+    
+    const admins = JSON.parse(localStorage.getItem(ADMIN_KEY) || '[]');
+    const admin = admins.find(a => a.username === username && a.password === password);
+    
+    if (admin) {
+        localStorage.setItem(LOGIN_KEY, 'true');
+        localStorage.setItem(CURRENT_ADMIN_KEY, username);
+        document.getElementById('admin-welcome-name').textContent = username;
+        document.getElementById('admin-login-prompt').style.display = 'none';
+        document.getElementById('admin-content').style.display = 'block';
+        hideLoginModal();
+        loadAdminView();
+    } else {
+        alert('用户名或密码错误');
+    }
+}
+
+function attemptRegister() {
+    const username = document.getElementById('registerUsername').value;
+    const password = document.getElementById('registerPassword').value;
+    const confirmPassword = document.getElementById('registerConfirmPassword').value;
+    const code = document.getElementById('registerCode').value;
+    
+    if (!username || !password || !confirmPassword || !code) {
+        alert('请填写所有字段');
+        return;
+    }
+    
+    if (password !== confirmPassword) {
+        alert('两次输入的密码不一致');
+        return;
+    }
+    
+    if (code !== REGISTER_CODE) {
+        alert('注册验证码错误');
+        return;
+    }
+    
+    const admins = JSON.parse(localStorage.getItem(ADMIN_KEY) || '[]');
+    if (admins.some(a => a.username === username)) {
+        alert('用户名已存在');
+        return;
+    }
+    
+    admins.push({ username, password });
+    localStorage.setItem(ADMIN_KEY, JSON.stringify(admins));
+    
+    alert('注册成功！请使用新账号登录');
+    hideRegisterModal();
+    showLoginModal();
+}
+
+function checkLoginStatus() {
+    return localStorage.getItem(LOGIN_KEY) === 'true';
+}
+
+function logout() {
+    localStorage.removeItem(LOGIN_KEY);
+    localStorage.removeItem(CURRENT_ADMIN_KEY);
+    document.getElementById('admin-login-prompt').style.display = 'block';
+    document.getElementById('admin-content').style.display = 'none';
+    navigateTo('view-home');
+}
+
+function updateHomeStats() {
+    const bottles = getBottles();
+    const replies = getReplies();
+    
+    document.getElementById('total-bottles').textContent = bottles.length;
+    document.getElementById('approved-bottles').textContent = bottles.filter(b => b.status === 'approved').length;
+    document.getElementById('pending-bottles').textContent = bottles.filter(b => b.status === 'pending').length;
+    document.getElementById('total-replies').textContent = replies.length;
+}
+
+function throwBottle() {
+    const content = document.getElementById('bottleContent').value.trim();
+    if (!content) {
+        alert('请写下你的漂流瓶内容~');
+        return;
+    }
+    
+    const bottles = getBottles();
+    const newBottle = {
+        id: Date.now(),
+        content: content,
+        createTime: new Date().toLocaleString(),
+        status: 'pending',
+        userId: 'user_' + Math.random().toString(36).substr(2, 8),
+        auditHistory: [] // 添加审核历史记录
+    };
+    
+    bottles.push(newBottle);
+    saveBottles(bottles);
+    
+    document.getElementById('bottleContent').value = '';
+    alert('🎉 瓶子已扔进海里！等待有缘人捞起~');
+    updateHomeStats();
+}
+
+function grabBottle() {
+    const bottles = getBottles();
+    const approvedBottles = bottles.filter(b => b.status === 'approved');
+    
+    if (approvedBottles.length === 0) {
+        document.getElementById('bottle-display').innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+                <i class="fas fa-water fa-4x" style="color: var(--grey); margin-bottom: 20px;"></i>
+                <p>海里暂时没有瓶子</p>
+                <p>你可以写一个瓶子扔进海里~</p>
+            </div>
+        `;
+        document.getElementById('reply-buttons').style.display = 'none';
+        return;
+    }
+    
+    const randomBottle = approvedBottles[Math.floor(Math.random() * approvedBottles.length)];
+    currentBottleId = randomBottle.id;
+    
+    document.getElementById('bottle-display').innerHTML = `
+        <div class="bottle-card">
+            <div class="bottle-content">"${randomBottle.content}"</div>
+            <div class="bottle-meta">
+                <span>⏰ ${randomBottle.createTime}</span>
+                <span>🌊 漂流中...</span>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('reply-buttons').style.display = 'block';
+}
+
+function showReplyModal() {
+    if (!currentBottleId) {
+        alert('请先捞一个瓶子');
+        return;
+    }
+    
+    const bottles = getBottles();
+    const bottle = bottles.find(b => b.id === currentBottleId);
+    
+    if (bottle) {
+        document.getElementById('reply-bottle-content').innerHTML = `
+            <strong>原瓶子：</strong>"${bottle.content}"
+        `;
+        document.getElementById('replyModal').classList.add('active');
+        document.getElementById('replyContent').value = '';
+    }
+}
+
+function hideReplyModal() {
+    document.getElementById('replyModal').classList.remove('active');
+}
+
+function getFeaturedReplies() {
+    const data = localStorage.getItem(FEATURED_REPLY_KEY);
+    return data ? JSON.parse(data) : [];
+}
+
+function loadAdminView() {
+    if (!checkLoginStatus()) return;
+    
+    const bottles = getBottles();
+    const replies = getReplies();
+    const pendingList = document.getElementById('pending-list');
+    const approvedList = document.getElementById('approved-list');
+    const replyManagementList = document.getElementById('reply-management-list');
+    
+    pendingList.innerHTML = '';
+    approvedList.innerHTML = '';
+    replyManagementList.innerHTML = '';
+    
+    // 待审核瓶子
+    const pendingBottles = bottles.filter(b => b.status === 'pending');
+    if (pendingBottles.length === 0) {
+        pendingList.innerHTML = '<p>暂无待审核瓶子</p>';
+    } else {
+        pendingBottles.forEach(bottle => {
+            pendingList.innerHTML += `
+                <div class="bottle-card">
+                    <div class="bottle-content">"${bottle.content}"</div>
+                    <div class="bottle-meta">
+                        <span>⏰ ${bottle.createTime}</span>
+                        <div class="admin-action-buttons">
+                            <button class="btn btn-secondary" onclick="approveBottle(${bottle.id})">通过</button>
+                            <button class="btn btn-danger" onclick="rejectBottle(${bottle.id})">拒绝</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+    
+    // 已审核瓶子 - 显示撤销按钮
+    const approvedBottles = bottles.filter(b => b.status === 'approved');
+    if (approvedBottles.length === 0) {
+        approvedList.innerHTML = '<p>暂无已审核瓶子</p>';
+    } else {
+        approvedBottles.forEach(bottle => {
+            const auditHistoryHTML = bottle.auditHistory && bottle.auditHistory.length > 0 ? 
+                `<div class="audit-history">
+                    <strong>审核历史：</strong>
+                    ${bottle.auditHistory.map(record => 
+                        `<div class="audit-history-item">
+                            <span>${record.action} - ${record.admin || '系统'}</span>
+                            <span>${record.time}</span>
+                        </div>`
+                    ).join('')}
+                </div>` : '';
+            
+            approvedList.innerHTML += `
+                <div class="bottle-card">
+                    <div class="bottle-content">"${bottle.content}"</div>
+                    <div class="bottle-meta">
+                        <span>✅ 已审核通过</span>
+                        <span>⏰ ${bottle.createTime}</span>
+                    </div>
+                    ${auditHistoryHTML}
+                    <div class="admin-action-buttons">
+                        <button class="btn btn-info" onclick="showRevertModal(${bottle.id})">
+                            <i class="fas fa-undo"></i> 撤销审核
+                        </button>
+                        <button class="btn btn-danger" onclick="rejectBottle(${bottle.id})">
+                            <i class="fas fa-trash"></i> 删除瓶子
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+    
+    // 回信管理
+    if (replies.length === 0) {
+        replyManagementList.innerHTML = '<p>暂无用户回信</p>';
+    } else {
+        const featuredReplies = getFeaturedReplies();
+        replies.forEach(reply => {
+            const isFeatured = featuredReplies.some(fr => fr.id === reply.id);
+            replyManagementList.innerHTML += `
+                <div class="bottle-card">
+                    <div class="bottle-content">
+                        <strong>原瓶子：</strong>"${reply.bottleContent}"
+                    </div>
+                    <div class="reply-card">
+                        <strong>回信内容：</strong>${reply.replyContent}
+                    </div>
+                    <div class="bottle-meta">
+                        <span>⏰ ${reply.createTime}</span>
+                        <div class="admin-action-buttons">
+                            ${isFeatured ? 
+                                `<button class="btn btn-danger" onclick="unfeatureReply(${reply.id})">取消精选</button>` :
+                                `<button class="btn btn-secondary" onclick="featureReply(${reply.id})">设为精选</button>`
+                            }
+                            <button class="btn btn-danger" onclick="deleteReply(${reply.id})">删除</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+}
+
+function approveBottle(bottleId) {
+    let bottles = getBottles();
+    bottles = bottles.map(b => {
+        if (b.id === bottleId) {
+            // 添加审核记录
+            const auditRecord = {
+                action: '审核通过',
+                admin: localStorage.getItem(CURRENT_ADMIN_KEY) || '管理员',
+                time: new Date().toLocaleString()
+            };
+            
+            // 确保auditHistory存在
+            if (!b.auditHistory) {
+                b.auditHistory = [];
+            }
+            b.auditHistory.push(auditRecord);
+            
+            return { ...b, status: 'approved' };
+        }
+        return b;
+    });
+    
+    saveBottles(bottles);
+    loadAdminView();
+    updateHomeStats();
+    alert('瓶子已审核通过！');
+}
+
+function confirmRevert() {
+    if (!revertingBottleId) return;
+    
+    let bottles = getBottles();
+    const reason = document.getElementById('revertReason').value.trim();
+    
+    bottles = bottles.map(b => {
+        if (b.id === revertingBottleId) {
+            // 添加撤销审核记录
+            const auditRecord = {
+                action: `撤销审核${reason ? ' - ' + reason : ''}`,
+                admin: localStorage.getItem(CURRENT_ADMIN_KEY) || '管理员',
+                time: new Date().toLocaleString()
+            };
+            
+            if (!b.auditHistory) {
+                b.auditHistory = [];
+            }
+            b.auditHistory.push(auditRecord);
+            
+            // 将状态改回待审核
+            return { ...b, status: 'pending' };
+        }
+        return b;
+    });
+    
+    saveBottles(bottles);
+    hideRevertModal();
+    loadAdminView();
+    updateHomeStats();
+    alert('✅ 审核已撤销！瓶子已放回待审核列表。');
+}
+
+function rejectBottle(bottleId) {
+    if (!confirm('确定要删除这个瓶子吗？此操作不可撤销！')) {
+        return;
+    }
+    
+    let bottles = getBottles();
+    bottles = bottles.filter(b => b.id !== bottleId);
+    
+    saveBottles(bottles);
+    loadAdminView();
+    updateHomeStats();
+    alert('瓶子已删除！');
+}
+
+function featureReply(replyId) {
+    const replies = getReplies();
+    const featuredReplies = getFeaturedReplies();
+    const reply = replies.find(r => r.id === replyId);
+    
+    if (reply) {
+        featuredReplies.push(reply);
+        localStorage.setItem(FEATURED_REPLY_KEY, JSON.stringify(featuredReplies));
+        loadAdminView();
+        alert('回信已设为精选！');
+    }
+}
+
+function unfeatureReply(replyId) {
+    let featuredReplies = getFeaturedReplies();
+    featuredReplies = featuredReplies.filter(fr => fr.id !== replyId);
+    localStorage.setItem(FEATURED_REPLY_KEY, JSON.stringify(featuredReplies));
+    loadAdminView();
+    alert('已取消精选！');
+}
+
+function deleteReply(replyId) {
+    let replies = getReplies();
+    let featuredReplies = getFeaturedReplies();
+    
+    replies = replies.filter(r => r.id !== replyId);
+    saveReplies(replies);
+    
+    featuredReplies = featuredReplies.filter(fr => fr.id !== replyId);
+    localStorage.setItem(FEATURED_REPLY_KEY, JSON.stringify(featuredReplies));
+    
+    loadAdminView();
+    alert('回信已删除！');
+}
+
+function loadFeaturedView() {
+    const featuredReplies = getFeaturedReplies();
+    const featuredRepliesList = document.getElementById('featured-replies');
+    
+    if (featuredReplies.length === 0) {
+        featuredRepliesList.innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+                <i class="fas fa-star fa-4x" style="color: var(--grey); margin-bottom: 20px;"></i>
+                <p>暂无精选回信</p>
+                <p>管理员正在精心挑选温暖的回信~</p>
+            </div>
+        `;
+    } else {
+        let html = '';
+        featuredReplies.forEach(reply => {
+            html += `
+                <div class="bottle-card" style="border-left: 5px solid var(--secondary);">
+                    <div class="bottle-content">
+                        <strong>💫 原瓶子：</strong>"${reply.bottleContent}"
+                    </div>
+                    <div class="bottle-content" style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                        <strong>⭐ 精选回信：</strong>${reply.replyContent}
+                    </div>
+                    <div class="bottle-meta">
+                        <span>⏰ ${reply.createTime}</span>
+                        <span class="featured-badge">精选</span>
+                    </div>
+                </div>
+            `;
+        });
+        
+        featuredRepliesList.innerHTML = html;
+    }
+}
+
+function sendReply() {
+    const content = document.getElementById('replyContent').value.trim();
+    if (!content) {
+        alert('请写下你的回信内容~');
+        return;
+    }
+
+    if (!currentBottleId) {
+        alert('无法发送回信，请重新捞一个瓶子');
+        return;
+    }
+
+    const bottles = getBottles();
+    const bottle = bottles.find(b => b.id === currentBottleId);
+    
+    if (!bottle) {
+        alert('该瓶子不存在或已被删除');
+        return;
+    }
+
+    const replies = getReplies();
+    const newReply = {
+        id: Date.now(),
+        bottleId: currentBottleId,
+        bottleContent: bottle.content,
+        replyContent: content,
+        createTime: new Date().toLocaleString(),
+        userId: 'user_' + Math.random().toString(36).substr(2, 8)
+    };
+
+    replies.push(newReply);
+    saveReplies(replies);
+    
+    hideReplyModal();
+    alert('💌 回信已发送！希望对方能感受到你的温暖~');
+    navigateTo('view-home');
+}
+
+function loadInboxView() {
+    const replies = getReplies();
+    const inboxContent = document.getElementById('inbox-content');
+    
+    if (replies.length === 0) {
+        inboxContent.innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+                <i class="fas fa-envelope-open fa-4x" style="color: var(--grey); margin-bottom: 20px;"></i>
+                <p>信箱空空如也~</p>
+                <p>快去捞瓶子并回信吧！</p>
+            </div>
+        `;
+    } else {
+        let html = `<p>共收到 ${replies.length} 封回信</p>`;
+        
+        replies.forEach(reply => {
+            const isFeatured = getFeaturedReplies().some(fr => fr.id === reply.id);
+            html += `
+                <div class="bottle-card">
+                    <div class="bottle-content">
+                        <strong>原瓶子内容：</strong>"${reply.bottleContent}"
+                    </div>
+                    <div class="reply-card">
+                        <strong>💌 你的回信：</strong>${reply.replyContent}
+                    </div>
+                    <div class="bottle-meta">
+                        <span>⏰ ${reply.createTime}</span>
+                        ${isFeatured ? '<span class="featured-badge">已入选精选</span>' : ''}
+                    </div>
+                </div>
+            `;
+        });
+        
+        inboxContent.innerHTML = html;
+    }
+}
+
+function exportData() {
+    const data = {
+        bottles: getBottles(),
+        replies: getReplies(),
+        featuredReplies: getFeaturedReplies(),
+        admins: JSON.parse(localStorage.getItem(ADMIN_KEY) || '[]')
+    };
+    
+    const dataStr = JSON.stringify(data, null, 2);
+    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+    
+    const exportFileDefaultName = '心灵驿站数据备份.json';
+    
+    const linkElement = document.createElement('a');
+    linkElement.setAttribute('href', dataUri);
+    linkElement.setAttribute('download', exportFileDefaultName);
+    linkElement.click();
+    
+    alert('数据导出成功！');
+}
+
+function importData() {
+    const fileInput = document.getElementById('import-file');
+    fileInput.click();
+    
+    fileInput.onchange = function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (data.bottles) {
+                        saveBottles(data.bottles);
+                    }
+                    
+                    if (data.replies) {
+                        saveReplies(data.replies);
+                    }
+                    
+                    if (data.featuredReplies) {
+                        localStorage.setItem(FEATURED_REPLY_KEY, JSON.stringify(data.featuredReplies));
+                    }
+                    
+                    if (data.admins) {
+                        localStorage.setItem(ADMIN_KEY, JSON.stringify(data.admins));
+                    }
+                    
+                    alert('数据导入成功！');
+                    updateHomeStats();
+                    if (checkLoginStatus()) {
+                        loadAdminView();
+                    }
+                } catch (error) {
+                    alert('文件格式错误，导入失败');
+                }
+            };
+            reader.readAsText(file);
+        }
+    };
+}
+
+function navigateTo(viewId) {
+    document.querySelectorAll('.view').forEach(view => {
+        view.classList.remove('active');
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    const targetView = document.getElementById(viewId);
+    if (targetView) {
+        targetView.classList.add('active');
+    }
+
+    const targetButton = document.querySelector(`button[onclick="navigateTo('${viewId}')"]`);
+    if (targetButton) {
+        targetButton.classList.add('active');
+    }
+
+    if (viewId === 'view-home') {
+        updateHomeStats();
+    } else if (viewId === 'view-read') {
+        grabBottle();
+    } else if (viewId === 'view-admin') {
+        if (!checkLoginStatus()) {
+            showLoginModal();
+            return;
+        }
+        loadAdminView();
+    } else if (viewId === 'view-featured') {
+        loadFeaturedView();
+    } else if (viewId === 'view-inbox') {
+        loadInboxView();
+    }
+}
+
+// 初始化
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('心灵驿站已启动');
+    initAdminAccounts();
+    updateHomeStats();
+    
+    // 手机检测
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+        document.getElementById('mobile-notice').style.display = 'block';
+        setTimeout(function() {
+            document.getElementById('mobile-notice').style.display = 'none';
+        }, 3000);
+    }
+    
+    if (checkLoginStatus()) {
+        const username = localStorage.getItem(CURRENT_ADMIN_KEY);
+        document.getElementById('admin-welcome-name').textContent = username;
+        document.getElementById('admin-login-prompt').style.display = 'none';
+        document.getElementById('admin-content').style.display = 'block';
+    }
+});
+</script>
+</body>
+</html>
